@@ -1,0 +1,15 @@
+server:
+  port: ${PORT:8081}
+spring:
+  application:
+    name: commandes-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+app:
+  topic: commandes-creees

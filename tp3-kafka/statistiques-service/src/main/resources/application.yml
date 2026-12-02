@@ -1,0 +1,18 @@
+server:
+  port: ${PORT:8083}
+spring:
+  application:
+    name: statistiques-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: ${GROUP_ID:statistiques-group}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: com.tp.statistiques.CommandeEvent
+        spring.json.use.type.headers: false
+        spring.json.trusted.packages: "*"
+app:
+  topic: commandes-creees
